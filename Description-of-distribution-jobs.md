@@ -85,7 +85,7 @@ b. probability of success
 
 ### 4. Poisson    
 a. expected value from interval  
-b. same as <samples>  
+b. same as samples (defined in 2nd line of job_desc.csv) 
   
 returns-> a list of size <samples> containing drawn samples as per distribution.  
 Note-> size in all cases is value defined in <samples>
