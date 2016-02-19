@@ -80,7 +80,7 @@ a. mean
 b. standard deviation  
   
 ### 3. Binomial distribution  
-a. number of trials
+a. number of trials  
 b. probability of success  
 
 ### 4. Poisson    
