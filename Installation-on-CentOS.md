@@ -19,19 +19,19 @@ Perform a Minimal Installation with Development tools.
 Please perform update and dist-upgrade to install the latest distribution before proceeding.
 
 ### Recommended Installations
-Install the following with yum:
-+ bash-completion
-+ net-tools
-+ vim
-+ python-pip //FIXME: have to import some repository
-+ git
-+ curl
 
 Add the EPEL repository:
 
 ```
 su -c 'rpm -Uvh http://download.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm'
 ```
+
+Install the following with yum:
++ bash-completion
++ net-tools
++ vim
++ git
++ curl
 
 ### Installing IPOP
 _IPOP is necessary if the worker nodes do not share the same network_
@@ -42,12 +42,12 @@ _IPOP is necessary if the worker nodes do not share the same network_
         - 172.31.0.200 for submit node
         - 172.31.0.100 for central manager
         - 172.31.1.x for workers
-+ Stop the firewall service by running //FIXME: solution to run with firewall preferred
++ Stop and disable the firewall service by running //FIXME: solution to run with firewall preferred
     ```
-    systemctl stop firewalld.service
+    systemctl disable firewalld.service
     ```
 + Make IPOP run at startup and then restart condor service by adding the following in `/etc/rc.local`
-   // FIXME: rc.local not in CentOS
+   // FIXME: rc.local not preferred in CentOS
     ```
     /home/grapleadmin/ipopbin/startipop.sh
     (sleep 15; sudo systemctl restart condor.service) &
@@ -55,9 +55,6 @@ _IPOP is necessary if the worker nodes do not share the same network_
 
 ### Installing Condor
 + Follow the instructions to install condor from [htcondor website](http://research.cs.wisc.edu/htcondor/yum/)
-
-
-+ Download the current stable release from [htcondor website](http://research.cs.wisc.edu/htcondor/downloads/)
 + Run the following commands: (see NOTE below)
 
     ```
@@ -101,7 +98,7 @@ install.packages(c("GLMr", "glmtools"), repos = c("http://owi.usgs.gov/R", getOp
 ```
 
 ### Installing glmtools
-// FIXME: own release of glm binary with library files
+// FIXME: own release of glm binary with libraries extracted from .deb
 + Download [glmtools binary](http://aed.see.uwa.edu.au/research/models/GLM/Pages/getting_started.html)
 + Run the following commands:
 
@@ -117,21 +114,25 @@ __Follow the instructions for central manager first and then continue from below
 
 ### Installing python dependencies
 
-+ [mongodb-org](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/)
-
-Install the following with apt-get:
+Install the following with yum:
 + python-pip
 + python-pandas
 + erlang
-+ rabbitmq-server // FIXME
+
+Install the following with specific instructions:
++ [mongodb-org](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/)
++ [rabbitmq-server](https://www.rabbitmq.com/install-rpm.html)
 
 Install the following with pip:
++ numpy
 + Flask
 + Celery
 + pymongo
 
+Check the startup status of mongodb and rabbitmq-server
+
 ### Setting up GEMT
-Download GEMT repository and create a static folder. Setup the Filters as necessary. The static folder is the working directory of GWS. All experiments and results will be stored in it.
+Download GEMT repository (remember to delete .git folder and files) and create a static folder. Setup the Filters as necessary. The static folder is the working directory of GWS. All experiments and results will be stored in it.
 
 The end result should look like this:
 ```
@@ -167,7 +168,8 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 
 ### Installing and running uWSGI and Nginx
 
-Install the following with apt-get:
+//FIXME: Need to use RHEL configuration files instead of Ubuntu's
+Install the following: 
 + nginx
 + uwsgi
 
