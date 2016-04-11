@@ -43,11 +43,13 @@ _IPOP is necessary if the worker nodes do not share the same network_
         - 172.31.0.100 for central manager
         - 172.31.1.x for workers
 + Stop and disable the firewall service by running //FIXME: solution to run with firewall preferred
+
     ```
     systemctl disable firewalld.service
     ```
 + Make IPOP run at startup and then restart condor service by adding the following in `/etc/rc.local`
-   // FIXME: rc.local not preferred in CentOS
+   // FIXME: rc.local not preferred in CentOS. Create a systemd script by looking at template below.
+
     ```
     /home/grapleadmin/ipopbin/startipop.sh
     (sleep 15; sudo systemctl restart condor.service) &
@@ -74,6 +76,8 @@ sudo vim /etc/selinux/config
 
 SELINUX=disabled
 ```
+
+NOTE: SELinux causes a number of issues with condor, mongodb and nginx. Try enabling and authorizing services after configuring the entire setup. 
 
 ## Worker Node
 
