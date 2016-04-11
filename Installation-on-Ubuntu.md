@@ -183,6 +183,7 @@ sudo vim /etc/nginx/sites-available/gws
 server {
     listen 80;
     server_name xxx.xxx.xxx.xxx;
+    client_max_body_size 200M;
 
     location / {
         include uwsgi_params;
