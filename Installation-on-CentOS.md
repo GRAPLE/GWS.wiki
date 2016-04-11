@@ -23,7 +23,7 @@ Please perform update and dist-upgrade to install the latest distribution before
 Add the EPEL repository:
 
 ```
-su -c 'rpm -Uvh http://download.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm'
+sudo yum install epel-release
 ```
 
 Install the following with yum:
@@ -169,10 +169,10 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 ### Installing and running uWSGI and Nginx
 
 //FIXME: Need to use RHEL configuration files instead of Ubuntu's
-Install the following: 
+Install the following with yum: 
 + nginx
 
-Install with pip:
+Install the following with pip:
 + uwsgi
 
 Create a configuration file gws.ini (uWSGI configuration file for GWS) with the following content:
