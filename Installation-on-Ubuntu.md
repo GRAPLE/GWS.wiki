@@ -23,7 +23,6 @@ Install the following with apt-get:
 + python-pip
 + git
 + curl
-+ jq
 
 ### Installing IPOP
 _IPOP is necessary if the worker nodes do not share the same network_
