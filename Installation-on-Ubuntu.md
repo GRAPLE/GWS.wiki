@@ -148,6 +148,8 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 
 Install the following with apt-get:
 + nginx
+
+Install the following with pip:
 + uwsgi
 
 Create a configuration file gws.ini (uWSGI configuration file for GWS) with the following content:
@@ -188,6 +190,11 @@ server {
         uwsgi_pass unix:/home/grapleadmin/GWS/gws.sock;
     }
 }
+```
+
+Link the new configuration to enable it:
+```
+sudo ln -s /etc/nginx/sites-available/gws /etc/nginx/sites-enabled/
 ```
 
 Restart Nginx by executing `sudo service nginx restart`
