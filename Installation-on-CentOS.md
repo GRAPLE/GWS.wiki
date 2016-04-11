@@ -16,7 +16,7 @@ Perform a Minimal Installation with Development tools.
 ### Optional Installations
 + open-vm-tools (if using a VMWare hypervisor)
 
-Please perform update and dist-upgrade to install the latest distribution before proceeding.
+Please perform yum check-update and update to install the latest distribution before proceeding.
 
 ### Recommended Installations
 
@@ -168,7 +168,6 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 
 ### Installing and running uWSGI and Nginx
 
-//FIXME: Need to use RHEL configuration files instead of Ubuntu's
 Install the following with yum: 
 + nginx
 
@@ -196,12 +195,22 @@ vacuum = true
 die-on-term = true
 ```
 
+Create folders sites-enabled and sites-available under /etc/nginx
+```
+sudo mkdir /etc/nginx/sites-available /etc/nginx/sites-enabled
+```
+
+Edit /etc/nginx/nginx.conf to include the enabled directory at the end of http block
+```
+include /etc/nginx/sites-enabled/*.conf;
+```
+
 
 Create a new file (server block configuration) for Nginx and with the following content:
 
 NOTE: Replace x with your server IP or name.
 ```
-sudo vim /etc/nginx/sites-available/gws
+sudo vim /etc/nginx/sites-available/gws.conf
 ```
 ```
 server {
@@ -220,48 +229,53 @@ Link the new configuration to enable it:
 sudo ln -s /etc/nginx/sites-available/gws /etc/nginx/sites-enabled/
 ```
 
+Add nginx user to current usergroup and enable execute permissions for usergroup:
+
+```
+sudo usermod -a -G grapleadmin nginx
+chmod 710 /home/grapleadmin
+```
+
 Restart Nginx by executing `sudo service nginx restart`
 
-Create Upstart scripts for uWSGI and Celery with the following content:
+Create systemd scripts for uWSGI and Celery with the following content:
 ```
-sudo vim /etc/init/gwsUwsgi.conf
-```
-```
-description "uWSGI server instance to serve Graple Web Service"
-
-start on runlevel [2345]
-stop on runlevel [!2345]
-
-setuid grapleadmin
-setgid www-data
-
-script
-    chdir /home/grapleadmin/GWS
-    exec uwsgi --ini gws.ini > uwsgi.out
-end script
-```
-
-
-```
-sudo vim /etc/init/gwsCelery.conf
+sudo vim /etc/systemd/system/gwsUwsgi.service
 ```
 ```
-description "Celery workers to serve Graple Web Service"
+[Unit]
+Description=uWSGI instance to serve gws
+After=network.target
 
-start on runlevel [2345]
-stop on runlevel [!2345]
+[Service]
+User=grapleadmin
+Group=nginx
+WorkingDirectory=/home/grapleadmin/GWS
+ExecStart=/usr/bin/uwsgi --ini gws.ini
 
-setuid grapleadmin
-setgid www-data
+[Install]
+WantedBy=multi-user.target
+```
 
-script
-    chdir /home/grapleadmin/GWS
-    exec celery -A gws.celery worker --loglevel=info > celery.out
-end script
+```
+sudo vim /etc/systemd/system/gwsCelery.service
+```
+```
+[Unit]
+Description=Celery workers to serve gws
+After=network.target
+
+[Service]
+User=grapleadmin
+WorkingDirectory=/home/grapleadmin/GWS
+ExecStart=/usr/bin/celery -A gws.celery worker --loglevel=info
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 Start the services:
 ```
-sudo start gwsUwsgi
-sudo start gwsCelery
+sudo systemctl start gwsUwsgi.service
+sudo systemctl start gwsCelery.service
 ```
