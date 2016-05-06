@@ -99,6 +99,7 @@ Install the following with yum:
 Run the following R command in superuser mode:
 ```
 install.packages(c("GLMr", "glmtools"), repos = c("http://owi.usgs.gov/R", getOption("repos")))
+install.packages("rjson")
 ```
 
 ### Installing glmtools
