@@ -74,6 +74,7 @@ sudo apt-get install r-base
 Install the following with apt-get:
 + netcdf-bin
 + libnetcdf-dev
++ python-pandas
 
 Run the following R command in superuser mode:
 ```
