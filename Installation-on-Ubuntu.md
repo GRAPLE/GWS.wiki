@@ -186,6 +186,8 @@ server {
     listen 80;
     server_name xxx.xxx.xxx.xxx;
     client_max_body_size 200M;
+    proxy_max_temp_file_size 0;
+    uwsgi_max_temp_file_size 4096M;
 
     location / {
         include uwsgi_params;
