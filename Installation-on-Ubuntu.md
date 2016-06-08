@@ -96,6 +96,12 @@ install.packages("rjson")
 ## Submit Node
 __Follow the instructions for central manager first and then continue from below__
 
+### Installing support software
+
+Install the following with apt-get:
++ parallel
++ pigz
+
 ### Installing python dependencies
 
 + [mongodb-org](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
