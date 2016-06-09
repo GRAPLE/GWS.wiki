@@ -93,8 +93,7 @@ sudo apt install r-base
 
 ### Installing GLMr
 
-Install the following with apt-get:
-+ netcdf-bin
+Install the following with apt:
 + libnetcdf-dev
 + python-pandas
 
@@ -109,7 +108,7 @@ install.packages("rjson")
 + Run the following commands:
 
 	```
-	sudo tar -xzf glm.tgz
+	sudo tar -xzf glm.tgz -C /
 	```
 
 ## Submit Node
