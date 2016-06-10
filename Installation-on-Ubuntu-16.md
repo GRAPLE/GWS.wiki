@@ -122,7 +122,7 @@ Install the following with apt-get:
 
 ### Installing python dependencies
 
-+ [mongodb-org](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
++ [mongodb-org](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-16-04)
 
 Install the following with apt-get:
 + python-numpy
