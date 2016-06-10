@@ -16,7 +16,6 @@ Please perform update and dist-upgrade to install the latest distribution before
 ### Recommended Installations
 Install the following with apt:
 + python
-+ python-pip
 
 ### Installing IPOP
 _IPOP is necessary if the worker nodes do not share the same network_
@@ -128,6 +127,7 @@ Install the following with apt-get:
 + python-numpy
 + python-pandas
 + rabbitmq-server
++ python-pip
 
 Install the following with pip:
 + Flask
@@ -135,29 +135,32 @@ Install the following with pip:
 + pymongo
 
 ### Setting up GEMT
-Download GEMT repository and create a static folder. Setup the Filters as necessary. The static folder is the working directory of GWS. All experiments and results will be stored in it.
+Download GEMT repository and create two folders named 'Experiments' and 'Results'. Create and setup the Filters directory as necessary.
 
 The end result should look like this:
 ```
-grapleService
+grapleService/
+├── Experiments
+├── Filters
+│   ├── CCC_ALH_1May2016.R
+│   ├── CCC_ALH_7May2016.json
+│   ├── CCC_ALH_7May2016.R
+│   ├── Extract_temp_OXY_oxy.R
+│   └── ExtractVariables.R
 ├── GRAPLE_SCRIPTS
-│   ├── CreateWorkingFolders.py
-│   ├── Filters
-│   │   ├── Filter1.R
-│   │   └── Filter2.R
-│   ├── Graple
-│   │   └── Graple.py
-│   ├── Graple.sln
-│   ├── ProcessGrapleBatchOutputs.py
-│   └── SubmitGrapleBatch.py
-└── static
+│   ├── ConsolidateResults.py
+│   ├── CreateWorkingFolders.py
+│   ├── Graple.py
+│   ├── LICENSE
+│   ├── README.md
+│   └── SubmitGrapleBatch.py
+└── Results
 ```
 
 The GWS code can be placed elsewhere.
 
-The absolute path of grapleService folder should be set as base_working_path in [gws.py](gws.py)
-
-`base_working_path = /home/grapleadmin/grapleService/`
+The absolute path of grapleService folder should be set as base_working_path in [gwsconfig.py](gwsconfig.py)
+Set up the other parameters as necessary.
 
 
 ### Starting and stopping the service
