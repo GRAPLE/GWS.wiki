@@ -151,8 +151,6 @@ grapleService/
 │   ├── ConsolidateResults.py
 │   ├── CreateWorkingFolders.py
 │   ├── Graple.py
-│   ├── LICENSE
-│   ├── README.md
 │   └── SubmitGrapleBatch.py
 └── Results
 ```
@@ -174,7 +172,7 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 
 ### Installing and running uWSGI and Nginx
 
-Install the following with apt-get:
+Install the following with apt:
 + nginx
 
 Install the following with pip:
@@ -206,7 +204,7 @@ Create a new file (server block configuration) for Nginx and with the following 
 
 NOTE: Replace x with your server IP or name.
 ```
-sudo vim /etc/nginx/sites-available/gws
+sudo vim /etc/nginx/sites-available/gws.conf
 ```
 ```
 server {
@@ -225,51 +223,69 @@ server {
 
 Link the new configuration to enable it:
 ```
-sudo ln -s /etc/nginx/sites-available/gws /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/gws.conf /etc/nginx/sites-enabled/
 ```
 
-Restart Nginx by executing `sudo service nginx restart`
+Restart Nginx by executing `sudo systemctl restart nginx.service`
 
-Create Upstart scripts for uWSGI and Celery with the following content:
+Create systemd scripts for uWSGI, Celery and EMS with the following content:
 ```
-sudo vim /etc/init/gwsUwsgi.conf
-```
-```
-description "uWSGI server instance to serve Graple Web Service"
-
-start on runlevel [2345]
-stop on runlevel [!2345]
-
-setuid grapleadmin
-setgid www-data
-
-script
-    chdir /home/grapleadmin/GWS
-    exec uwsgi --ini gws.ini > uwsgi.out
-end script
-```
-
-
-```
-sudo vim /etc/init/gwsCelery.conf
+sudo vim /etc/systemd/system/gwsUwsgi.service
 ```
 ```
-description "Celery workers to serve Graple Web Service"
+[Unit]
+Description=uWSGI instance to serve gws
+After=network.target
 
-start on runlevel [2345]
-stop on runlevel [!2345]
+[Service]
+User=grapleadmin
+Group=www-data
+WorkingDirectory=/home/grapleadmin/GWS
+ExecStart=/home/grapleadmin/.local/bin/uwsgi --ini gws.ini
 
-setuid grapleadmin
-setgid www-data
-
-script
-    chdir /home/grapleadmin/GWS
-    exec celery -A gws.celery worker --loglevel=info > celery.out
-end script
+[Install]
+WantedBy=multi-user.target
 ```
 
-Start the services:
+
 ```
-sudo start gwsUwsgi
-sudo start gwsCelery
+sudo vim /etc/systemd/system/gwsCelery.service
+```
+```
+[Unit]
+Description=Celery workers to serve gws
+After=network.target
+
+[Service]
+User=grapleadmin
+WorkingDirectory=/home/grapleadmin/GWS
+ExecStart=/home/grapleadmin/.local/bin/celery -A gws.celeryob worker --loglevel=info
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
+```
+sudo vim /etc/systemd/system/ems.service
+```
+```
+[Unit]
+Description=Experiment management service to support GWS
+After=network.target
+
+[Service]
+User=grapleadmin
+WorkingDirectory=/home/grapleadmin/GWS
+ExecStart=/usr/bin/python ems.py
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start the services:
+```
+sudo systemctl enable gwsCelery.service gwsUwsgi.service ems.service
+sudo systemctl start gwsCelery.service gwsUwsgi.service ems.service
 ```
