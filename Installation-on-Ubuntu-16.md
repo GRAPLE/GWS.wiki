@@ -56,7 +56,7 @@ _IPOP is necessary if the worker nodes do not share the same network_
     [Install]
     WantedBy=multi-user.target
     ```
-Enable and start the services
++ Enable and start the services
     ```
     sudo systemctl enable ipopTincan ipopController
     sudo systemctl start ipopTincan ipopController
