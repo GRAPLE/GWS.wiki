@@ -117,7 +117,7 @@ __Follow the instructions for central manager first and then continue from below
 
 ### Installing support software
 
-Install the following with apt-get:
+Install the following with apt:
 + parallel
 + pigz
 
@@ -125,7 +125,7 @@ Install the following with apt-get:
 
 + [mongodb-org](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-16-04)
 
-Install the following with apt-get:
+Install the following with apt:
 + python-numpy
 + python-pandas
 + rabbitmq-server
