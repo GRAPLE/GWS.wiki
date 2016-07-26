@@ -26,7 +26,7 @@ _IPOP is necessary if the worker nodes do not share the same network_
         - 172.31.0.200 for submit node
         - 172.31.0.100 for central manager
         - 172.31.1.x for workers
-+ Make IPOP run at startup and then restart condor service by adding the following systemd scripts
++ Make IPOP run at startup by adding the following systemd scripts
     ```
     sudo vim /etc/systemd/system/ipopTincan.service
     ```
