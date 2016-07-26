@@ -47,12 +47,41 @@ _IPOP is necessary if the worker nodes do not share the same network_
     ```
     systemctl disable firewalld.service
     ```
-+ Make IPOP run at startup and then restart condor service by adding the following in `/etc/rc.local`
-   // FIXME: rc.local not preferred in CentOS. Create a systemd script by looking at template below.
-
++ Make IPOP run at startup by adding the following systemd scripts
     ```
-    /home/grapleadmin/ipopbin/startipop.sh
-    (sleep 15; sudo systemctl restart condor.service) &
+    sudo vim /etc/systemd/system/ipopTincan.service
+    ```
+    ```
+    [Unit]
+    Description=IPOP Tincan service
+    After=network.target
+
+    [Service]
+    ExecStart=/home/grapleadmin/ipopbin/ipop-tincan
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+    ```
+    sudo vim /etc/systemd/system/ipopController.service
+    ```
+    ```
+    [Unit]
+    Description=IPOP controller service
+    After=ipopTincan.service
+
+    [Service]
+    WorkingDirectory=/home/grapleadmin/ipopbin
+    ExecStart=/usr/bin/python -m controller.Controller -c config/gvpn-config.json
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
++ Enable and start the services
+    ```
+    sudo systemctl enable ipopTincan ipopController
+    sudo systemctl start ipopTincan ipopController
     ```
 
 ### Installing Condor
@@ -108,10 +137,8 @@ install.packages("rjson")
 + Run the following commands:
 
 	```
-	sudo dpkg -i package.deb
-	sudo apt-get -f install
-	sudo dpkg -i package.deb
-	sudo unzip glmlib.zip -d /usr/lib
+	sudo cp glm /usr/local/bin
+        sudo unzip libglm.zip -d /lib64/
 	```
 
 ## Submit Node
