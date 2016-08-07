@@ -124,6 +124,7 @@ sudo yum install R
 
 Install the following with yum:
 + netcdf-devel.x86-64
++ python-pandas
 
 Run the following R command in superuser mode:
 ```
@@ -137,7 +138,7 @@ install.packages("rjson")
 + Run the following commands:
 
 	```
-	sudo cp glm /usr/local/bin
+        sudo cp glm /usr/local/bin
         sudo unzip libglm.zip -d /lib64/
 	```
 
