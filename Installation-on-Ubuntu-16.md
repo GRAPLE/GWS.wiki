@@ -92,6 +92,14 @@ sudo apt update
 sudo apt install r-base
 ```
 
+### Installing glmtools
++ Download [glmtools binary](http://aed.see.uwa.edu.au/research/models/GLM/Pages/getting_started.html)
++ Run the following commands:
+
+	```
+	sudo tar -xzf glm.tgz -C /
+	```
+
 ### Installing GLMr
 
 Install the following with apt:
@@ -100,17 +108,9 @@ Install the following with apt:
 
 Run the following R command in superuser mode:
 ```
-install.packages(c("GLMr", "glmtools"), repos = c("http://owi.usgs.gov/R", getOption("repos")))
+install.packages(c("GLMr", "glmtools"), repos = c("https://owi.usgs.gov/R", getOption("repos")))
 install.packages("rjson")
 ```
-
-### Installing glmtools
-+ Download [glmtools binary](http://aed.see.uwa.edu.au/research/models/GLM/Pages/getting_started.html)
-+ Run the following commands:
-
-	```
-	sudo tar -xzf glm.tgz -C /
-	```
 
 ## Submit Node
 __Follow the instructions for central manager first and then continue from below__
