@@ -71,7 +71,7 @@ _IPOP is necessary if the worker nodes do not share the same network_
     sudo dpkg -i package.deb
     sudo apt -f install
     sudo dpkg -i package.deb
-    cp condor_config.local /etc/condor
+    sudo cp condor_config.local /etc/condor
     sudo systemctl start condor
     ```
 
