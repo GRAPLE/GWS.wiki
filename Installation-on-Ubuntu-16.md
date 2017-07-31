@@ -222,7 +222,33 @@ server {
     }
 }
 ```
+For production server with SSL support use the following code instead:
+```
+server {
+    listen 80;
+    server_name graple.acis.ufl.edu;
+    return 302 https://$server_name$request_uri;
+}
 
+server {
+    client_max_body_size 2000M;
+    proxy_max_temp_file_size 0;
+    uwsgi_max_temp_file_size 0;
+
+    listen 443 ssl http2 default_server;
+    listen [::]:443 ssl http2 default_server;
+
+    include snippets/graple-ssl-cert.conf;
+    include snippets/ssl-params.conf;
+
+    location / {
+        include uwsgi_params;
+        uwsgi_pass unix:/home/grapleadmin/GWS/gws.sock;
+        add_header Accept-Ranges bytes;
+        max_ranges 10;
+    }
+}
+```
 Link the new configuration to enable it:
 ```
 sudo ln -s /etc/nginx/sites-available/gws.conf /etc/nginx/sites-enabled/
