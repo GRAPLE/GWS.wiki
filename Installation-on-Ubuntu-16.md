@@ -165,8 +165,6 @@ Set up the other parameters as necessary.
 
 ### Starting and stopping the service
 
-Run [startGWS.sh](startGWS.sh) or [stopGWS.sh](stopGWS.sh)
-
 The application should be running at <IP address>:5000 by default.
 It should now be possible to use the application from [GRAPLEr](https://github.com/GRAPLE/GRAPLEr)
 
