@@ -302,7 +302,7 @@ After=network.target
 [Service]
 User=grapleadmin
 WorkingDirectory=/home/grapleadmin/GWS
-ExecStart=/usr/bin/celery -A gws.celery worker --loglevel=info
+ExecStart=/usr/bin/celery -A gws.celeryob worker --loglevel=info
 
 [Install]
 WantedBy=multi-user.target
