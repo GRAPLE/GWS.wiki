@@ -151,6 +151,8 @@ Install the following with yum:
 + python-pip
 + python-pandas
 + erlang
++ parallel
++ pigz
 
 Install the following with specific instructions:
 + [mongodb-org](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-red-hat/)
