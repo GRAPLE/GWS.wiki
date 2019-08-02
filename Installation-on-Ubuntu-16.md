@@ -93,7 +93,7 @@ sudo apt install r-base
 ```
 
 ### Installing glmtools
-+ Download [glmtools binary](https://github.com/GRAPLE/GWS/blob/master/wiki_attach/worker/glm.tgz)
++ Download [glmtools binary](https://github.com/GRAPLE/GWS/blob/master/wiki_attach/worker/glm.tgz?raw=true)
 + Run the following commands:
 
 	```
