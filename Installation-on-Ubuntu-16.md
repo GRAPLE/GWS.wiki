@@ -159,7 +159,7 @@ grapleService/
 
 The GWS code can be placed elsewhere.
 
-The absolute path of grapleService folder should be set as base_working_path in [gwsconfig.py](../gwsconfig.py)
+The absolute path of grapleService folder should be set as base_working_path in [gwsconfig.py](https://github.com/GRAPLE/GWS/blob/master/gwsconfig.py)
 Set up the other parameters as necessary.
 
 
