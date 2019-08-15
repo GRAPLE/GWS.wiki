@@ -9,6 +9,8 @@ The steps below explain the process of setting up GRAPLE in its minimal configur
 + One machine for [submit node](#submit-node) running Graple Web Service
 + At least one machine for [worker node](#worker-node)
 
+**Note:** DO NOT use root user to set up GRAPLE. Use a regular user with sudo access instead. Otherwise, the set up won't work without several additional tweaks.
+
 ## Central Manager Node
 
 Please perform update and dist-upgrade to install the latest distribution before proceeding.
