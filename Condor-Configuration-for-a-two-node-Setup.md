@@ -1,3 +1,5 @@
+## Sample Condor Configuration for a two-node Setup on Ubuntu 18.04
+
 Just two nodes in the setup: 1- Central Manager and Submission 2- Execution
 
 ### Central Manager and Submission Node
