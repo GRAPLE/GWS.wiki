@@ -249,6 +249,9 @@ server {
     }
 }
 ```
+
+If you want to Use SSL, [Create a Self-Signed SSL Certificate for Nginx](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-in-ubuntu-18-04).
+
 Link the new configuration to enable it:
 ```
 sudo ln -s /etc/nginx/sites-available/gws.conf /etc/nginx/sites-enabled/
