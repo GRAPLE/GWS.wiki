@@ -2,7 +2,7 @@
 
 The steps below explain the process of setting up GRAPLE in its minimal configuration
 
-**Recommended Operating System version:** Ubuntu 16.04 Server LTS
+**Recommended Operating System version:** Ubuntu 18.04 Server LTS
 
 **Recommended setup:**
 + One machine for [central manager](#central-manager-node) (handles matchmaking and negotiation)
