@@ -178,7 +178,7 @@ For best results, it is recommended to spawn multiple processes using uWSGI and 
 Install the following with apt:
 + nginx
 
-**Note: ** GRAPLE works fine out of the box with nginx 1.14.0 configurations at `/etc/nginx/nginx.conf`. In newer versions, the configuration has been changed, causing problems for running GRAPLE. Newer versions with nginx 1.14.0 configurations work fine, though.
+NOTE: GRAPLE works fine out of the box with nginx 1.14.0 configurations at `/etc/nginx/nginx.conf`. In newer versions, the configuration has been changed, causing problems for running GRAPLE. Newer versions with nginx 1.14.0 configurations work fine, though.
 
 Install the following with pip:
 + uwsgi
